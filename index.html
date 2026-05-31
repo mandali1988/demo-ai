@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="TechNova IT Solutions - Professional IT Services, Web Development, Mobile Apps, Cloud & Cybersecurity">
+<title>TechNova IT Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===================== ROOT ===================== */
+:root{
+  --blue:#2563EB;--blue2:#1D4ED8;--cyan:#06B6D4;
+  --dark:#0F172A;--dark2:#1E293B;--dark3:#334155;
+  --text:#374151;--muted:#6B7280;--light:#F8FAFF;
+  --border:#E2E8F0;--white:#fff;
+  --green:#22C55E;--wa:#25D366;
+  --grad:linear-gradient(135deg,#2563EB,#06B6D4);
+  --shadow:0 4px 24px rgba(37,99,235,.12);
+  --shadow-lg:0 16px 48px rgba(37,99,235,.18);
+  --r:12px;--r2:8px;
+  --trans:all .3s cubic-bezier(.4,0,.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{font-family:'Inter',sans-serif;color:var(--text);background:#fff;overflow-x:hidden;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-thumb{background:var(--blue);border-radius:3px;}
+::selection{background:var(--blue);color:#fff;}
+
+/* ===================== PAGE SYSTEM ===================== */
+.page{display:none;min-height:100vh;}
+.page.active{display:block;}
+
+/* ===================== NAVBAR ===================== */
+nav{
+  position:sticky;top:0;z-index:900;
+  background:rgba(15,23,42,.96);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(255,255,255,.06);
+  height:66px;display:flex;align-items:center;
+  padding:0 1.5rem;
+}
+.nav-inner{max-width:1200px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between;}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:1.35rem;color:#fff;cursor:pointer;display:flex;align-items:center;gap:8px;text-decoration:none;}
+.logo-dot{width:10px;height:10px;background:var(--cyan);border-radius:50%;animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.5)}}
+.logo span{color:var(--cyan);}
+.nav-links{display:flex;align-items:center;gap:2px;list-style:none;}
+.nav-links a{
+  color:rgba(255,255,255,.65);text-decoration:none;font-size:13.5px;
+  font-weight:500;padding:7px 12px;border-radius:var(--r2);
+  transition:var(--trans);cursor:pointer;
+}
+.nav-links a:hover,.nav-links a.active{color:#fff;background:rgba(255,255,255,.08);}
+.nav-links .cta-btn{background:var(--grad);color:#fff !important;font-weight:700;box-shadow:0 4px 14px rgba(37,99,235,.4);}
+.nav-links .cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(37,99,235,.5);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:5px;}
+.hamburger span{width:22px;height:2px;background:#fff;border-radius:2px;transition:var(--trans);}
+.mobile-menu{display:none;position:fixed;top:66px;left:0;right:0;background:rgba(15,23,42,.98);backdrop-filter:blur(20px);padding:1rem 1.5rem;border-bottom:1px solid rgba(255,255,255,.08);z-index:899;}
+.mobile-menu.open{display:block;}
+.mobile-menu a{display:block;color:rgba(255,255,255,.7);text-decoration:none;padding:12px 0;font-size:15px;font-weight:500;border-bottom:1px solid rgba(255,255,255,.05);cursor:pointer;transition:var(--trans);}
+.mobile-menu a:hover{color:#fff;padding-left:8px;}
+
+/* ===================== COMMON SECTION ===================== */
+.section{padding:88px 1.5rem;}
+.container{max-width:1160px;margin:0 auto;}
+.container-sm{max-width:820px;margin:0 auto;}
+.sec-tag{display:inline-block;background:rgba(37,99,235,.1);color:var(--blue);font-size:11px;font-weight:700;padding:5px 14px;border-radius:20px;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;}
+.sec-tag.dark{background:rgba(6,182,212,.1);color:var(--cyan);}
+.sec-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.7rem,3.5vw,2.6rem);font-weight:800;color:var(--dark);line-height:1.15;margin-bottom:14px;}
+.sec-title span,.hl{color:var(--blue);}
+.sec-sub{color:var(--muted);font-size:15.5px;line-height:1.85;max-width:580px;}
+.tc{text-align:center;}.tc .sec-sub{margin:0 auto;}
+.bg-light{background:var(--light);}
+.bg-dark{background:var(--dark);}
+
+/* ===================== BUTTONS ===================== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:var(--r2);font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;border:none;transition:var(--trans);font-family:'Inter',sans-serif;}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 6px 18px rgba(37,99,235,.35);}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(37,99,235,.45);color:#fff;}
+.btn-outline{background:transparent;color:var(--blue);border:2px solid var(--blue);}
+.btn-outline:hover{background:var(--blue);color:#fff;transform:translateY(-2px);}
+.btn-white{background:#fff;color:var(--blue);box-shadow:0 6px 18px rgba(0,0,0,.12);}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.18);color:var(--blue);}
+.btn-wa-solid{background:var(--wa);color:#fff;box-shadow:0 6px 18px rgba(37,211,102,.35);}
+.btn-wa-solid:hover{background:#1ebe5d;transform:translateY(-2px);box-shadow:0 12px 26px rgba(37,211,102,.45);color:#fff;}
+.btn-sm{padding:9px 18px;font-size:13px;}
+.btn-lg{padding:16px 36px;font-size:15px;}
+
+/* ===================== REVEAL ===================== */
+.rv{opacity:0;transform:translateY(32px);transition:opacity .65s ease,transform .65s ease;}
+.rv.rl{transform:translateX(-36px);}
+.rv.rr{transform:translateX(36px);}
+.rv.vis{opacity:1;transform:translate(0);}
+
+/* ===================== HERO ===================== */
+.hero{
+  background:var(--dark);min-height:92vh;
+  display:flex;align-items:center;
+  position:relative;overflow:hidden;
+  padding:80px 1.5rem 60px;
+}
+.hero-bg{position:absolute;inset:0;pointer-events:none;}
+.hero-bg-circle{position:absolute;border-radius:50%;}
+.hbc1{top:-150px;right:-150px;width:600px;height:600px;background:radial-gradient(circle,rgba(37,99,235,.18),transparent 65%);}
+.hbc2{bottom:-80px;left:-80px;width:400px;height:400px;background:radial-gradient(circle,rgba(6,182,212,.10),transparent 65%);}
+.hbc3{top:40%;left:30%;width:300px;height:300px;background:radial-gradient(circle,rgba(37,99,235,.06),transparent 65%);}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(6,182,212,.12);border:1px solid rgba(6,182,212,.2);color:var(--cyan);font-size:12px;font-weight:700;padding:6px 16px;border-radius:20px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:20px;}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;color:#fff;line-height:1.1;margin-bottom:18px;}
+.hero h1 .grad-text{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-desc{font-size:1.05rem;color:rgba(255,255,255,.58);line-height:1.85;max-width:480px;margin-bottom:32px;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px;}
+.hero-trust{display:flex;align-items:center;gap:14px;}
+.trust-faces{display:flex;}
+.trust-faces span{width:36px;height:36px;border-radius:50%;border:2px solid var(--dark);background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;font-size:15px;margin-left:-10px;}
+.trust-faces span:first-child{margin-left:0;}
+.trust-txt{font-size:13px;color:rgba(255,255,255,.5);}
+.trust-txt strong{color:#fff;}
+
+/* hero right card */
+.hero-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:2rem;backdrop-filter:blur(10px);}
+.hcard-title{font-family:'Space Grotesk',sans-serif;color:#fff;font-weight:700;margin-bottom:1.2rem;font-size:1rem;}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+.metric{background:rgba(37,99,235,.15);border:1px solid rgba(37,99,235,.2);border-radius:10px;padding:14px;text-align:center;}
+.metric .mn{font-family:'Space Grotesk',sans-serif;font-size:1.6rem;font-weight:800;color:#fff;display:block;}
+.metric .ml{font-size:10px;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:1px;margin-top:2px;}
+.chip-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;}
+.chip{background:rgba(6,182,212,.1);border:1px solid rgba(6,182,212,.15);color:var(--cyan);font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px;}
+.fb{position:absolute;background:#fff;border-radius:12px;padding:10px 16px;box-shadow:0 8px 32px rgba(0,0,0,.22);font-size:12px;font-weight:700;color:var(--dark);display:flex;align-items:center;gap:7px;animation:floatY 3.5s ease-in-out infinite;}
+.fb1{top:-20px;right:-12px;animation-delay:.5s;}
+.fb2{bottom:-18px;left:-12px;}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* ===================== STATS BAR ===================== */
+.stats-bar{background:var(--blue);padding:44px 1.5rem;}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center;}
+.sn{font-family:'Space Grotesk',sans-serif;font-size:2.4rem;font-weight:800;color:#fff;display:block;}
+.sl{font-size:11.5px;color:rgba(255,255,255,.68);text-transform:uppercase;letter-spacing:1.5px;margin-top:4px;}
+
+/* ===================== SERVICE CARDS ===================== */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+.svc-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--r);padding:2rem;transition:var(--trans);position:relative;overflow:hidden;height:100%;}
+.svc-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:var(--grad);transition:var(--trans);}
+.svc-card:hover{transform:translateY(-7px);box-shadow:var(--shadow-lg);border-color:rgba(37,99,235,.2);}
+.svc-card:hover::before{height:100%;}
+.svc-ico{width:58px;height:58px;background:rgba(37,99,235,.08);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:1.2rem;transition:var(--trans);}
+.svc-card:hover .svc-ico{background:var(--blue);}
+.svc-card h3{font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--dark);font-size:1.05rem;margin-bottom:8px;}
+.svc-card p{font-size:13.5px;color:var(--muted);line-height:1.85;}
+.svc-card ul{list-style:none;margin-top:14px;}
+.svc-card ul li{font-size:13px;color:var(--text);padding:4px 0;display:flex;align-items:center;gap:7px;}
+.svc-card ul li::before{content:'→';color:var(--blue);font-size:12px;flex-shrink:0;}
+.svc-price{margin-top:14px;font-size:13px;font-weight:700;color:var(--blue);}
+.svc-more{display:inline-flex;align-items:center;gap:5px;color:var(--blue);font-size:13px;font-weight:700;text-decoration:none;margin-top:14px;transition:var(--trans);}
+.svc-more:hover{gap:10px;}
+
+/* ===================== ABOUT ===================== */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.about-visual{position:relative;}
+.about-img-box{background:linear-gradient(135deg,var(--dark),#1e3a5f);border-radius:var(--r);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-size:6rem;position:relative;overflow:hidden;}
+.about-img-box::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(37,99,235,.1),transparent);}
+.about-badge{position:absolute;bottom:-12px;right:-12px;background:#fff;border-radius:var(--r);padding:16px 20px;box-shadow:0 8px 30px rgba(0,0,0,.12);text-align:center;}
+.ab-num{font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:800;color:var(--blue);line-height:1;}
+.ab-lbl{font-size:11px;color:var(--muted);font-weight:600;margin-top:2px;}
+.check-list{list-style:none;margin-top:1.5rem;}
+.check-list li{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;font-size:14.5px;}
+.check-list li .ck{width:24px;height:24px;background:rgba(37,99,235,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--blue);font-size:12px;flex-shrink:0;margin-top:1px;font-weight:700;}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:2.5rem;}
+.team-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--r);overflow:hidden;transition:var(--trans);text-align:center;}
+.team-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:rgba(37,99,235,.2);}
+.team-photo{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:3.5rem;}
+.tp1{background:linear-gradient(135deg,#667eea,#764ba2);}
+.tp2{background:linear-gradient(135deg,#f093fb,#f5576c);}
+.tp3{background:linear-gradient(135deg,#4facfe,#00f2fe);}
+.tp4{background:linear-gradient(135deg,#43e97b,#38f9d7);}
+.team-info{padding:16px 12px;}
+.team-info h5{font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--dark);font-size:14px;margin-bottom:3px;}
+.team-info p{font-size:12px;color:var(--blue);font-weight:600;}
+
+/* ===================== PORTFOLIO ===================== */
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem;}
+.port-card{border-radius:var(--r);overflow:hidden;border:1.5px solid var(--border);transition:var(--trans);position:relative;background:#fff;}
+.port-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:rgba(37,99,235,.2);}
+.port-thumb{height:180px;display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative;}
+.pt1{background:linear-gradient(135deg,#1a1a2e,#16213e);}
+.pt2{background:linear-gradient(135deg,#0f3460,#533483);}
+.pt3{background:linear-gradient(135deg,#16213e,#0f3460);}
+.pt4{background:linear-gradient(135deg,#1a1a2e,#533483);}
+.pt5{background:linear-gradient(135deg,#06beb6,#48b1bf);}
+.pt6{background:linear(135deg,#f7971e,#ffd200);}
+.port-tag{position:absolute;top:12px;left:12px;background:rgba(37,99,235,.9);color:#fff;font-size:10px;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:1px;}
+.port-body{padding:1.2rem;}
+.port-body h4{font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--dark);font-size:14.5px;margin-bottom:6px;}
+.port-body p{font-size:13px;color:var(--muted);line-height:1.75;}
+.port-tech{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;}
+.pt-badge{background:var(--light);color:var(--blue);font-size:11px;font-weight:600;padding:3px 9px;border-radius:5px;}
+.port-result{margin-top:10px;font-size:12px;font-weight:700;color:var(--green);}
+
+/* ===================== PRICING ===================== */
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem;}
+.price-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--r);padding:2.5rem 2rem;transition:var(--trans);position:relative;overflow:hidden;}
+.price-card.popular{border-color:var(--blue);box-shadow:var(--shadow-lg);}
+.popular-tag{position:absolute;top:16px;right:16px;background:var(--grad);color:#fff;font-size:10px;font-weight:700;padding:4px 12px;border-radius:20px;letter-spacing:1px;}
+.price-card:hover{transform:translateY(-6px);}
+.price-name{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;}
+.price-amount{font-family:'Space Grotesk',sans-serif;font-size:3rem;font-weight:800;color:var(--dark);line-height:1;}
+.price-amount sup{font-size:1.3rem;vertical-align:super;}
+.price-amount sub{font-size:14px;font-weight:500;color:var(--muted);}
+.price-desc{font-size:13.5px;color:var(--muted);margin:10px 0 20px;line-height:1.7;}
+.price-divider{border:none;border-top:1px solid var(--border);margin:18px 0;}
+.price-feature{display:flex;align-items:center;gap:9px;margin-bottom:10px;font-size:13.5px;}
+.price-feature .yes{color:var(--green);font-weight:700;}
+.price-feature .no{color:#D1D5DB;}
+.price-btn{width:100%;padding:13px;border-radius:var(--r2);font-weight:700;font-size:14px;cursor:pointer;border:2px solid var(--blue);background:transparent;color:var(--blue);font-family:'Inter',sans-serif;transition:var(--trans);margin-top:16px;}
+.price-btn:hover,.price-card.popular .price-btn{background:var(--blue);color:#fff;}
+
+/* ===================== PROCESS ===================== */
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:3rem;position:relative;}
+.process-grid::before{content:'';position:absolute;top:36px;left:calc(12.5% + 18px);right:calc(12.5% + 18px);height:2px;background:linear-gradient(90deg,var(--blue),var(--cyan));z-index:0;}
+.proc-step{text-align:center;position:relative;z-index:1;}
+.proc-num{width:72px;height:72px;background:#fff;border:3px solid var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:800;color:var(--blue);margin:0 auto 18px;box-shadow:0 4px 16px rgba(37,99,235,.2);}
+.proc-step h4{font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--dark);margin-bottom:7px;font-size:15px;}
+.proc-step p{font-size:13px;color:var(--muted);line-height:1.75;}
+
+/* ===================== TECHNOLOGIES ===================== */
+.tech-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:2.5rem;justify-content:center;}
+.tech-pill{background:#fff;border:1.5px solid var(--border);border-radius:8px;padding:10px 18px;font-size:13px;font-weight:600;color:var(--text);transition:var(--trans);cursor:default;}
+.tech-pill:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-3px);box-shadow:var(--shadow);}
+
+/* ===================== TESTIMONIALS ===================== */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem;}
+.testi-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--r);padding:2rem;transition:var(--trans);}
+.testi-card:hover{border-color:var(--blue);box-shadow:var(--shadow);}
+.stars{color:#F59E0B;font-size:13px;margin-bottom:10px;}
+.testi-q{font-size:2.8rem;color:var(--blue);line-height:1;margin-bottom:8px;}
+.testi-txt{font-size:14px;color:var(--text);line-height:1.9;font-style:italic;margin-bottom:18px;}
+.testi-auth{display:flex;align-items:center;gap:12px;}
+.tav{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;}
+.tv1{background:linear-gradient(135deg,#667eea,#764ba2);}
+.tv2{background:linear-gradient(135deg,#f093fb,#f5576c);}
+.tv3{background:linear-gradient(135deg,#4facfe,#00f2fe);}
+.tv4{background:linear-gradient(135deg,#43e97b,#38f9d7);}
+.tv5{background:linear-gradient(135deg,#fa709a,#fee140);}
+.tv6{background:linear-gradient(135deg,#a18cd1,#fbc2eb);}
+.tav-name{font-weight:700;color:var(--dark);font-size:13.5px;}
+.tav-role{font-size:11.5px;color:var(--muted);}
+
+/* ===================== FAQ ===================== */
+.faq-list{margin-top:2.5rem;}
+.faq-item{border:1.5px solid var(--border);border-radius:var(--r);margin-bottom:10px;overflow:hidden;transition:var(--trans);}
+.faq-item.open{border-color:var(--blue);box-shadow:var(--shadow);}
+.faq-q{width:100%;background:none;border:none;text-align:left;padding:18px 20px;font-size:15px;font-weight:600;color:var(--dark);cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:'Inter',sans-serif;transition:var(--trans);}
+.faq-q:hover{color:var(--blue);}
+.faq-icon{width:28px;height:28px;background:rgba(37,99,235,.08);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--blue);transition:var(--trans);flex-shrink:0;}
+.faq-item.open .faq-icon{transform:rotate(45deg);background:var(--blue);color:#fff;}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease;}
+.faq-item.open .faq-a{max-height:300px;}
+.faq-a-inner{padding:0 20px 18px;font-size:14px;color:var(--muted);line-height:1.9;}
+
+/* ===================== BLOG ===================== */
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem;}
+.blog-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--r);overflow:hidden;transition:var(--trans);}
+.blog-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);}
+.blog-thumb{height:160px;display:flex;align-items:center;justify-content:center;font-size:3rem;}
+.bt1{background:linear-gradient(135deg,#667eea,#764ba2);}
+.bt2{background:linear-gradient(135deg,#06beb6,#48b1bf);}
+.bt3{background:linear-gradient(135deg,#f7971e,#ffd200);}
+.blog-body{padding:1.4rem;}
+.blog-meta{font-size:11.5px;color:var(--muted);margin-bottom:8px;display:flex;gap:10px;}
+.blog-tag{background:rgba(37,99,235,.08);color:var(--blue);padding:2px 9px;border-radius:4px;font-weight:600;}
+.blog-body h4{font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--dark);font-size:15px;line-height:1.4;margin-bottom:8px;}
+.blog-body p{font-size:13px;color:var(--muted);line-height:1.75;}
+.read-more{display:inline-flex;align-items:center;gap:5px;color:var(--blue);font-size:13px;font-weight:700;margin-top:12px;text-decoration:none;transition:var(--trans);}
+.read-more:hover{gap:9px;}
+
+/* ===================== CAREERS ===================== */
+.job-list{margin-top:2.5rem;}
+.job-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--r);padding:1.8rem;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:2rem;transition:var(--trans);flex-wrap:wrap;}
+.job-card:hover{border-color:var(--blue);box-shadow:var(--shadow);transform:translateX(6px);}
+.job-info h4{font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--dark);font-size:16px;margin-bottom:6px;}
+.job-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;}
+.job-badge{background:rgba(37,99,235,.08);color:var(--blue);font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:6px;}
+.job-badge.green{background:rgba(34,197,94,.08);color:var(--green);}
+
+/* ===================== CONTACT / INQUIRY FORMS ===================== */
+.form-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:3rem;align-items:start;}
+.contact-info-box{background:var(--dark);border-radius:var(--r);padding:2.5rem;color:#fff;height:100%;}
+.cib-title{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:800;color:#fff;margin-bottom:8px;}
+.cib-desc{font-size:14px;color:rgba(255,255,255,.55);line-height:1.85;margin-bottom:2rem;}
+.cib-item{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px;}
+.cib-ico{width:42px;height:42px;background:rgba(37,99,235,.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.cib-item strong{display:block;color:#fff;font-size:13.5px;margin-bottom:3px;}
+.cib-item span{font-size:13px;color:rgba(255,255,255,.55);}
+.cib-socials{display:flex;gap:9px;margin-top:2rem;}
+.cib-soc{width:38px;height:38px;background:rgba(255,255,255,.07);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;text-decoration:none;transition:var(--trans);}
+.cib-soc:hover{background:var(--blue);transform:translateY(-3px);color:#fff;}
+.wa-direct-btn{display:flex;align-items:center;gap:10px;background:var(--wa);color:#fff;padding:13px 18px;border-radius:var(--r2);font-weight:700;font-size:14px;text-decoration:none;margin-top:1.5rem;transition:var(--trans);border:none;cursor:pointer;width:100%;justify-content:center;font-family:'Inter',sans-serif;}
+.wa-direct-btn:hover{background:#1ebe5d;transform:translateY(-2px);color:#fff;}
+
+/* Form styles */
+.form-box{background:#fff;border:1.5px solid var(--border);border-radius:var(--r);padding:2.5rem;}
+.form-box h3{font-family:'Space Grotesk',sans-serif;font-weight:800;color:var(--dark);font-size:1.4rem;margin-bottom:4px;}
+.form-box p{color:var(--muted);font-size:14px;margin-bottom:1.8rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.fg{margin-bottom:16px;}
+.fg label{display:block;font-size:12.5px;font-weight:700;color:var(--dark);margin-bottom:6px;letter-spacing:.3px;}
+.fg label .req{color:#EF4444;}
+.fg input,.fg select,.fg textarea{width:100%;padding:12px 15px;border:1.5px solid var(--border);border-radius:var(--r2);font-size:14px;color:var(--text);font-family:'Inter',sans-serif;background:#FAFBFF;outline:none;transition:var(--trans);}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.08);}
+.fg textarea{resize:vertical;min-height:120px;}
+.fg select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-color:#FAFBFF;}
+.sbtn{width:100%;padding:15px;border-radius:var(--r2);background:var(--grad);color:#fff;border:none;font-size:15px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:var(--trans);box-shadow:0 6px 18px rgba(37,99,235,.35);margin-top:6px;}
+.sbtn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(37,99,235,.45);}
+.sbtn:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+.f-note{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;}
+.f-success{display:none;background:#F0FDF4;border:1.5px solid #86EFAC;border-radius:var(--r2);padding:20px;text-align:center;margin-top:16px;}
+.f-success h4{color:#16A34A;font-family:'Space Grotesk',sans-serif;margin-bottom:6px;font-size:1.1rem;}
+.f-success p{font-size:13.5px;color:#15803D;}
+
+/* progress bar steps */
+.steps-bar{display:flex;gap:8px;margin-bottom:24px;}
+.step-dot{flex:1;height:4px;border-radius:2px;background:var(--border);transition:var(--trans);}
+.step-dot.done{background:var(--blue);}
+.step-label{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:16px;font-weight:600;}
+
+/* ===================== CTA SECTION ===================== */
+.cta-sec{background:var(--grad);padding:80px 1.5rem;text-align:center;position:relative;overflow:hidden;}
+.cta-sec::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");}
+.cta-sec h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:800;color:#fff;margin-bottom:12px;position:relative;}
+.cta-sec p{color:rgba(255,255,255,.78);font-size:1.05rem;margin-bottom:30px;max-width:500px;margin-left:auto;margin-right:auto;position:relative;}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;}
+
+/* ===================== WHATSAPP FLOAT ===================== */
+.wa-fab{
+  position:fixed;bottom:28px;right:28px;z-index:800;
+  width:62px;height:62px;border-radius:50%;
+  background:var(--wa);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 28px rgba(37,211,102,.55);text-decoration:none;
+  transition:var(--trans);animation:waPulse 3s ease-in-out infinite;
+}
+.wa-fab:hover{transform:scale(1.12);box-shadow:0 14px 40px rgba(37,211,102,.7);}
+.wa-fab svg{width:34px;height:34px;fill:#fff;}
+.wa-tooltip{position:absolute;right:74px;background:var(--dark);color:#fff;font-size:12.5px;font-weight:600;padding:8px 14px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:var(--trans);}
+.wa-tooltip::after{content:'';position:absolute;right:-6px;top:50%;transform:translateY(-50%);border:6px solid transparent;border-left-color:var(--dark);border-right:none;}
+.wa-fab:hover .wa-tooltip{opacity:1;}
+@keyframes waPulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* ===================== BACK TO TOP ===================== */
+#btt{position:fixed;bottom:28px;left:28px;z-index:800;width:44px;height:44px;background:var(--blue);color:#fff;border:none;border-radius:50%;font-size:18px;cursor:pointer;box-shadow:0 6px 18px rgba(37,99,235,.4);display:none;align-items:center;justify-content:center;transition:var(--trans);}
+#btt.show{display:flex;}
+#btt:hover{background:var(--blue2);transform:translateY(-3px);}
+
+/* ===================== FOOTER ===================== */
+footer{background:var(--dark);color:rgba(255,255,255,.55);padding:72px 1.5rem 0;}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:3rem;}
+.f-brand{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:1.35rem;color:#fff;margin-bottom:12px;display:flex;align-items:center;gap:7px;}
+.f-brand span{color:var(--cyan);}
+.f-desc{font-size:14px;line-height:1.9;margin-bottom:18px;}
+.f-soc{display:flex;gap:9px;margin-top:4px;}
+.fs-btn{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;text-decoration:none;transition:var(--trans);}
+.fs-btn:hover{background:var(--blue);transform:translateY(-3px);color:#fff;}
+.f-title{font-family:'Space Grotesk',sans-serif;font-weight:700;color:#fff;font-size:13.5px;margin-bottom:18px;letter-spacing:.5px;}
+.f-links{list-style:none;}
+.f-links li{margin-bottom:10px;}
+.f-links a{color:rgba(255,255,255,.5);text-decoration:none;font-size:13.5px;transition:var(--trans);}
+.f-links a:hover{color:var(--cyan);padding-left:5px;}
+.f-contact-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px;font-size:13.5px;}
+.f-contact-item .fci{color:var(--cyan);font-size:15px;margin-top:1px;}
+.f-bottom{margin-top:50px;padding:18px 0;border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;}
+.f-bottom a{color:rgba(255,255,255,.4);text-decoration:none;transition:var(--trans);}
+.f-bottom a:hover{color:var(--cyan);}
+
+/* ===================== LOADER ===================== */
+#page-loader{position:fixed;inset:0;background:#fff;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;}
+.pl-logo{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:1.8rem;color:var(--blue);}
+.pl-logo span{color:var(--cyan);}
+.pl-bar{width:160px;height:3px;background:#E2E8F0;border-radius:2px;overflow:hidden;}
+.pl-fill{height:100%;width:0;background:var(--grad);border-radius:2px;animation:fill 1s ease forwards;}
+@keyframes fill{to{width:100%;}}
+
+/* ===================== RESPONSIVE ===================== */
+@media(max-width:960px){
+  .hero-grid,.about-grid,.form-grid{grid-template-columns:1fr;}
+  .svc-grid,.portfolio-grid,.pricing-grid,.testi-grid,.blog-grid{grid-template-columns:1fr 1fr;}
+  .stats-grid,.process-grid{grid-template-columns:1fr 1fr;}
+  .team-grid{grid-template-columns:1fr 1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .hero-card{display:none;}
+  .process-grid::before{display:none;}
+}
+@media(max-width:640px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .svc-grid,.portfolio-grid,.pricing-grid,.testi-grid,.blog-grid,.form-row{grid-template-columns:1fr;}
+  .stats-grid,.process-grid,.footer-grid{grid-template-columns:1fr 1fr;}
+  .team-grid{grid-template-columns:1fr 1fr;}
+  .section{padding:60px 1rem;}
+  .hero{padding:60px 1rem 50px;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="page-loader">
+  <div class="pl-logo">Tech<span>Nova</span></div>
+  <div class="pl-bar"><div class="pl-fill"></div></div>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" onclick="showPage('home')"><span class="logo-dot"></span>Tech<span>Nova</span></a>
+    <ul class="nav-links">
+      <li><a onclick="showPage('home')" data-page="home">Home</a></li>
+      <li><a onclick="showPage('about')" data-page="about">About</a></li>
+      <li><a onclick="showPage('services')" data-page="services">Services</a></li>
+      <li><a onclick="showPage('portfolio')" data-page="portfolio">Portfolio</a></li>
+      <li><a onclick="showPage('pricing')" data-page="pricing">Pricing</a></li>
+      <li><a onclick="showPage('blog')" data-page="blog">Blog</a></li>
+      <li><a onclick="showPage('careers')" data-page="careers">Careers</a></li>
+      <li><a onclick="showPage('faq')" data-page="faq">FAQ</a></li>
+      <li><a onclick="showPage('contact')" data-page="contact">Contact</a></li>
+      <li><a onclick="showPage('inquiry')" class="cta-btn" data-page="inquiry">Get Quote 🚀</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMobile()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="showPage('home');closeMobile()">🏠 Home</a>
+  <a onclick="showPage('about');closeMobile()">👥 About Us</a>
+  <a onclick="showPage('services');closeMobile()">⚙️ Services</a>
+  <a onclick="showPage('portfolio');closeMobile()">💼 Portfolio</a>
+  <a onclick="showPage('pricing');closeMobile()">💰 Pricing</a>
+  <a onclick="showPage('blog');closeMobile()">📝 Blog</a>
+  <a onclick="showPage('careers');closeMobile()">🧑‍💻 Careers</a>
+  <a onclick="showPage('faq');closeMobile()">❓ FAQ</a>
+  <a onclick="showPage('contact');closeMobile()">📞 Contact</a>
+  <a onclick="showPage('inquiry');closeMobile()" style="color:var(--cyan);font-weight:700;">🚀 Get Free Quote</a>
+</div>
+
+<!-- ==================== PAGE: HOME ==================== -->
+<div class="page active" id="page-home">
+
+  <section class="hero">
+    <div class="hero-bg"><div class="hero-bg-circle hbc1"></div><div class="hero-bg-circle hbc2"></div><div class="hero-bg-circle hbc3"></div></div>
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-eyebrow">🇮🇳 India's Trusted IT Partner</div>
+          <h1>We Build <span class="grad-text">Digital Solutions</span> That Drive Real Growth</h1>
+          <p class="hero-desc">From web development to cloud infrastructure, mobile apps to cybersecurity — TechNova delivers enterprise-grade IT services for businesses that mean business.</p>
+          <div class="hero-btns">
+            <a onclick="showPage('inquiry')" class="btn btn-primary btn-lg">🚀 Get Free Quote</a>
+            <a onclick="showPage('services')" class="btn btn-outline btn-lg" style="color:rgba(255,255,255,.75);border-color:rgba(255,255,255,.25);">Explore Services</a>
+            <a id="wa-hero" href="#" class="btn btn-wa-solid btn-lg" target="_blank" rel="noopener">💬 WhatsApp</a>
+          </div>
+          <div class="hero-trust">
+            <div class="trust-faces"><span>👨</span><span>👩</span><span>👨‍💼</span><span>👩‍💻</span></div>
+            <div class="trust-txt"><strong>500+</strong> businesses trust TechNova</div>
+          </div>
+        </div>
+        <div style="position:relative;">
+          <div class="fb fb1">✅ On-time delivery guaranteed</div>
+          <div class="hero-card">
+            <div class="hcard-title">📊 Project Dashboard</div>
+            <div class="metrics">
+              <div class="metric"><span class="mn">98%</span><span class="ml">Success Rate</span></div>
+              <div class="metric"><span class="mn">4.9★</span><span class="ml">Client Rating</span></div>
+              <div class="metric"><span class="mn">500+</span><span class="ml">Projects</span></div>
+              <div class="metric"><span class="mn">12+</span><span class="ml">Yrs Exp</span></div>
+            </div>
+            <div class="chip-row">
+              <span class="chip">⚛ React</span><span class="chip">☁ AWS</span>
+              <span class="chip">🐍 Python</span><span class="chip">📱 Flutter</span>
+              <span class="chip">🐳 Docker</span><span class="chip">🔒 Security</span>
+            </div>
+          </div>
+          <div class="fb fb2">🔒 ISO 27001 Certified</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="container">
+      <div class="stats-grid">
+        <div><span class="sn counter" data-target="500" data-suffix="+">0</span><span class="sl">Happy Clients</span></div>
+        <div><span class="sn counter" data-target="650" data-suffix="+">0</span><span class="sl">Projects Delivered</span></div>
+        <div><span class="sn counter" data-target="12" data-suffix="+">0</span><span class="sl">Years Experience</span></div>
+        <div><span class="sn counter" data-target="98" data-suffix="%">0</span><span class="sl">Client Satisfaction</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES OVERVIEW -->
+  <section class="section bg-light">
+    <div class="container">
+      <div class="tc rv"><span class="sec-tag">Our Services</span>
+        <h2 class="sec-title">Everything You Need to <span>Scale Digitally</span></h2>
+        <p class="sec-sub">End-to-end IT services designed for startups, SMEs, and enterprises.</p></div>
+      <div class="svc-grid">
+        <div class="svc-card rv"><div class="svc-ico">🌐</div><h3>Web Development</h3><p>Custom websites & web apps — fast, secure, and built to convert.</p><a onclick="showPage('services')" class="svc-more">Learn more →</a></div>
+        <div class="svc-card rv"><div class="svc-ico">📱</div><h3>Mobile Apps</h3><p>iOS & Android apps your users will love — native or cross-platform.</p><a onclick="showPage('services')" class="svc-more">Learn more →</a></div>
+        <div class="svc-card rv"><div class="svc-ico">☁️</div><h3>Cloud Solutions</h3><p>AWS, Azure & GCP — migration, DevOps, and managed hosting.</p><a onclick="showPage('services')" class="svc-more">Learn more →</a></div>
+        <div class="svc-card rv"><div class="svc-ico">🎨</div><h3>UI/UX Design</h3><p>Beautiful interfaces that convert visitors into customers.</p><a onclick="showPage('services')" class="svc-more">Learn more →</a></div>
+        <div class="svc-card rv"><div class="svc-ico">🔒</div><h3>Cybersecurity</h3><p>Security audits, penetration testing & compliance consulting.</p><a onclick="showPage('services')" class="svc-more">Learn more →</a></div>
+        <div class="svc-card rv"><div class="svc-ico">💡</div><h3>IT Consulting</h3><p>Strategic tech roadmaps & digital transformation for growth.</p><a onclick="showPage('services')" class="svc-more">Learn more →</a></div>
+      </div>
+      <div class="tc" style="margin-top:2.5rem;"><a onclick="showPage('services')" class="btn btn-primary">View All Services</a></div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="section">
+    <div class="container">
+      <div class="tc rv"><span class="sec-tag">Why TechNova</span>
+        <h2 class="sec-title">Reasons Businesses <span>Choose Us</span></h2></div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:2.5rem;" class="rv">
+        <div style="text-align:center;padding:2rem 1.5rem;border:1.5px solid var(--border);border-radius:var(--r);transition:var(--trans);" onmouseover="this.style.borderColor='var(--blue)';this.style.transform='translateY(-6px)';this.style.boxShadow='var(--shadow)'" onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="font-size:2.5rem;margin-bottom:12px;">⚡</div>
+          <h4 style="font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--dark);margin-bottom:8px;">Fast Delivery</h4>
+          <p style="font-size:13.5px;color:var(--muted);line-height:1.8;">Agile sprints, faster timelines — without compromising quality.</p>
+        </div>
+        <div style="text-align:center;padding:2rem 1.5rem;border:1.5px solid var(--border);border-radius:var(--r);transition:var(--trans);" onmouseover="this.style.borderColor='var(--blue)';this.style.transform='translateY(-6px)';this.style.boxShadow='var(--shadow)'" onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="font-size:2.5rem;margin-bottom:12px;">✅</div>
+          <h4 style="font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--dark);margin-bottom:8px;">Quality First</h4>
+          <p style="font-size:13.5px;color:var(--muted);line-height:1.8;">Rigorous QA on every deliverable. We don't ship bugs.</p>
+        </div>
+        <div style="text-align:center;padding:2rem 1.5rem;border:1.5px solid var(--border);border-radius:var(--r);transition:var(--trans);" onmouseover="this.style.borderColor='var(--blue)';this.style.transform='translateY(-6px)';this.style.boxShadow='var(--shadow)'" onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="font-size:2.5rem;margin-bottom:12px;">💬</div>
+          <h4 style="font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--dark);margin-bottom:8px;">24/7 Support</h4>
+          <p style="font-size:13.5px;color:var(--muted);line-height:1.8;">Always reachable via WhatsApp, email, and phone. Always.</p>
+        </div>
+        <div style="text-align:center;padding:2rem 1.5rem;border:1.5px solid var(--border);border-radius:var(--r);transition:var(--trans);" onmouseover="this.style.borderColor='var(--blue)';this.style.transform='translateY(-6px)';this.style.boxShadow='var(--shadow)'" onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="font-size:2.5rem;margin-bottom:12px;">🛡️</div>
+          <h4 style="font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--dark);margin-bottom:8px;">Free 3-Mo Support</h4>
+          <p style="font-size:13.5px;color:var(--muted);line-height:1.8;">Post-launch support included with every project — no extra cost.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section bg-light">
+    <div class="container">
+      <div class="tc rv"><span class="sec-tag">Testimonials</span>
+        <h2 class="sec-title">What Our <span>Clients Say</span></h2></div>
+      <div class="testi-grid">
+        <div class="testi-card rv"><div class="stars">★★★★★</div><div class="testi-q">"</div><p class="testi-txt">TechNova built our entire e-commerce platform in 6 weeks. Sales went up 70% in the first month. Absolutely incredible team!</p><div class="testi-auth"><div class="tav tv1">👨</div><div><div class="tav-name">Rahul Mehta</div><div class="tav-role">CEO, ShopNow India</div></div></div></div>
+        <div class="testi-card rv"><div class="stars">★★★★★</div><div class="testi-q">"</div><p class="testi-txt">Our mobile app crossed 50K downloads in 3 months. The UI is stunning and the backend is rock solid. Worth every rupee!</p><div class="testi-auth"><div class="tav tv2">👩</div><div><div class="tav-name">Priya Sharma</div><div class="tav-role">Founder, FitLife App</div></div></div></div>
+        <div class="testi-card rv"><div class="stars">★★★★★</div><div class="testi-q">"</div><p class="testi-txt">Migrated our entire infra to AWS with zero downtime. The TechNova cloud team is absolutely best-in-class!</p><div class="testi-auth"><div class="tav tv3">👨‍💻</div><div><div class="tav-name">Ankit Patel</div><div class="tav-role">CTO, FinEdge Solutions</div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-sec">
+    <h2>Ready to Build Something Amazing?</h2>
+    <p>Get a free consultation and custom quote within 24 hours.</p>
+    <div class="cta-btns">
+      <a onclick="showPage('inquiry')" class="btn btn-white btn-lg">📋 Get Free Quote</a>
+      <a id="wa-cta" href="#" class="btn btn-wa-solid btn-lg" target="_blank">💬 WhatsApp Now</a>
+      <a onclick="showPage('contact')" class="btn btn-lg" style="background:rgba(255,255,255,.15);color:#fff;border:2px solid rgba(255,255,255,.3);">📞 Contact Us</a>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== PAGE: ABOUT ==================== -->
+<div class="page" id="page-about">
+  <div class="page-hero">
+    <div class="container" style="position:relative;">
+      <span class="tag">About Us</span>
+      <h1>We Are TechNova —<br>Your IT Growth Partner</h1>
+      <p>12+ years of building digital products that transform businesses across India and globally.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="rv rl">
+          <div class="about-visual">
+            <div class="about-img-box">🏢</div>
+            <div class="about-badge"><div class="ab-num">12+</div><div class="ab-lbl">Years of Excellence</div></div>
+          </div>
+        </div>
+        <div class="rv rr">
+          <span class="sec-tag">Our Story</span>
+          <h2 class="sec-title">Building Digital Futures<br>Since <span>2012</span></h2>
+          <p style="color:var(--muted);font-size:15px;line-height:1.9;margin-bottom:1.2rem;">Founded in Ahmedabad, TechNova started with a simple mission — help Indian businesses compete in the digital world. Today, we serve 500+ clients across 15+ industries with a team of 80+ engineers, designers, and strategists.</p>
+          <p style="color:var(--muted);font-size:15px;line-height:1.9;margin-bottom:1.5rem;">We don't just build software — we build long-term partnerships. Every solution we create is backed by strategy, built with precision, and supported for life.</p>
+          <ul class="check-list">
+            <li><div class="ck">✓</div><span>ISO 27001 Certified — your data is always safe with us</span></li>
+            <li><div class="ck">✓</div><span>100% agile process with transparent weekly reporting</span></li>
+            <li><div class="ck">✓</div><span>Free 3-month post-launch support on all projects</span></li>
+            <li><div class="ck">✓</div><span>Dedicated project manager assigned from Day 1</span></li>
+          </ul>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:1.8rem;">
+            <a onclick="showPage('inquiry')" class="btn btn-primary">Get Free Quote</a>
+            <a id="wa-about" href="#" class="btn btn-wa-solid" target="_blank">💬 WhatsApp Us</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-light">
+    <div class="container">
+      <div class="tc rv"><span class="sec-tag">Our Team</span>
+        <h2 class="sec-title">Meet the <span>Experts</span></h2>
+        <p class="sec-sub">Passionate professionals dedicated to turning your ideas into powerful digital products.</p></div>
+      <div class="team-grid" style="margin-top:2.5rem;">
+        <div class="team-card rv"><div class="team-photo tp1">👨‍💼</div><div class="team-info"><h5>Arjun Mehta</h5><p>CEO & Founder</p></div></div>
+        <div class="team-card rv"><div class="team-photo tp2">👩‍🎨</div><div class="team-info"><h5>Priya Nair</h5><p>Head of Design</p></div></div>
+        <div class="team-card rv"><div class="team-photo tp3">👨‍💻</div><div class="team-info"><h5>Rohan Shah</h5><p>Lead Engineer</p></div></div>
+        <div class="team-card rv"><div class="team-photo tp4">👩‍💼</div><div class="team-info"><h5>Sneha Patel</h5><p>Marketing Director</p></div></div>
+        <div class="team-card rv"><div class="team-photo tp1">👨‍🔬</div><div class="team-info"><h5>Vikas Kumar</h5><p>Cloud Architect</p></div></div>
+        <div class="team-card rv"><div class="team-photo tp2">👩‍💻</div><div class="team-info"><h5>Anjali Singh</h5><p>Cybersecurity Lead</p></div></div>
+        <div class="team-card rv"><div class="team-photo tp3">👨‍📱</div><div class="team-info"><h5>Dev Joshi</h5><p>Mobile Dev Lead</p></div></div>
+        <div class="team-card rv"><div class="team-photo tp4">👩‍📊</div><div class="team-info"><h5>Meera Rao</h5><p>Project Manager</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-sec">
+    <h2>Let's Build Together</h2>
+    <p>Ready to work with a team that truly cares about your success?</p>
+    <div class="cta-btns">
+      <a onclick="showPage('inquiry')" class="btn btn-white btn-lg">📋 Get Free Quote</a>
+      <a id="wa-about2" href="#" class="btn btn-wa-solid btn-lg" target="_blank">💬 Chat on WhatsApp</a>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== PAGE: SERVICES ==================== -->
+<div class="page" id="page-services">
+  <div class="page-hero">
+    <div class="container" style="position:relative;">
+      <span class="tag">Services</span>
+      <h1>Complete IT Services for<br>Every Business Need</h1>
+      <p>End-to-end digital solutions — from concept to launch and beyond.</p>
+    </div>
+  </div>
+
+  <section class="section bg-light">
+    <div class="container">
+      <div class="tc rv"><span class="sec-tag">What We Offer</span>
+        <h2 class="sec-title">Services Built for <span>Your Success</span></h2></div>
+      <div class="svc-grid">
+        <div class="svc-card rv">
+          <div class="svc-ico">🌐</div><h3>Web Development</h3>
+          <p>Custom, high-performance websites and applications for any business goal.</p>
+          <ul><li>Corporate & Portfolio Sites</li><li>E-Commerce Platforms</li><li>Custom Web Applications</li><li>CMS (WordPress, Strapi)</li><li>Progressive Web Apps (PWA)</li><li>REST API Development</li></ul>
+          <div class="svc-price">Starting ₹25,000</div>
+        </div>
+        <div class="svc-card rv">
+          <div class="svc-ico">📱</div><h3>Mobile App Development</h3>
+          <p>Intuitive mobile apps for iOS and Android that users actually love.</p>
+          <ul><li>Native iOS (Swift)</li><li>Native Android (Kotlin)</li><li>Flutter Cross-Platform</li><li>React Native</li><li>App Store Submission</li><li>App Maintenance & Updates</li></ul>
+          <div class="svc-price">Starting ₹60,000</div>
+        </div>
+        <div class="svc-card rv">
+          <div class="svc-ico">☁️</div><h3>Cloud Solutions</h3>
+          <p>Scalable, reliable cloud infrastructure that runs 24/7 without downtime.</p>
+          <ul><li>AWS / Azure / GCP Setup</li><li>Cloud Migration Services</li><li>CI/CD DevOps Pipelines</li><li>Kubernetes & Docker</li><li>Server Monitoring (24/7)</li><li>Cost Optimization</li></ul>
+          <div class="svc-price">Starting ₹20,000/mo</div>
+        </div>
+        <div class="svc-card rv">
+          <div class="svc-ico">🎨</div><h3>UI/UX Design</h3>
+          <p>Conversion-focused designs built on user research and modern principles.</p>
+          <ul><li>User Research & Personas</li><li>Wireframes & Prototypes</li><li>Brand Identity Design</li><li>Figma / Adobe XD</li><li>Design Systems</li><li>Usability Testing</li></ul>
+          <div class="svc-price">Starting ₹15,000</div>
+        </div>
+        <div class="svc-card rv">
+          <div class="svc-ico">🔒</div><h3>Cybersecurity</h3>
+          <p>Enterprise-grade protection for your data, systems, and reputation.</p>
+          <ul><li>Security Audits & Reports</li><li>Penetration Testing (VAPT)</li><li>SSL & Data Encryption</li><li>Firewall Configuration</li><li>ISO 27001 / GDPR Compliance</li><li>Incident Response</li></ul>
+          <div class="svc-price">Starting ₹30,000</div>
+        </div>
+        <div class="svc-card rv">
+          <div class="svc-ico">💡</div><h3>IT Consulting</h3>
+          <p>Strategic technology guidance to make the right decisions for growth.</p>
+          <ul><li>Digital Transformation</li><li>Tech Stack Selection</li><li>ERP / CRM Implementation</li><li>IT Roadmap Planning</li><li>Vendor Management</li><li>Team Augmentation</li></ul>
+          <div class="svc-price">Starting ₹5,000/hr</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH STACK -->
+  <section class="section">
+    <div class="container">
+      <div class="tc rv"><span class="sec-tag">Tech Stack</span>
+        <h2 class="sec-title">Technologies We <span>Master</span></h2></div>
+      <div class="tech-grid rv">
+        <span class="tech-pill">⚛ React.js</span><span class="tech-pill">💚 Vue.js</span><span class="tech-pill">🅰 Angular</span>
+        <span class="tech-pill">🟦 Next.js</span><span class="tech-pill">🐍 Python / Django</span><span class="tech-pill">☕ Java / Spring</span>
+        <span class="tech-pill">🔷 Node.js</span><span class="tech-pill">📱 Flutter</span><span class="tech-pill">🍎 Swift</span>
+        <span class="tech-pill">🤖 Kotlin</span><span class="tech-pill">☁ AWS</span><span class="tech-pill">🔷 Azure</span>
+        <span class="tech-pill">🌐 GCP</span><span class="tech-pill">🐳 Docker</span><span class="tech-pill">⎈ Kubernetes</span>
+        <span class="tech-pill">🍃 MongoDB</span><span class="tech-pill">🐘 PostgreSQL</span><span class="tech-pill">🔴 Redis</span>
+        <span class="tech-pill">🔷 TypeScript</span><span class="tech-pill">🦀 Rust</span><span class="tech-pill">🐙 GraphQL</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section bg-light">
+    <div class="container">
+      <div class="tc rv"><span class="sec-tag">How We Work</span>
+        <h2 class="sec-title">Our Proven <span>4-Step Process</span></h2>
+        <p class="sec-sub">Transparent, structured, and built around your success.</p></div>
+      <div class="process-grid rv">
+        <div class="proc-step"><div class="proc-num">01</div><h4>Discovery</h4><p>We deep-dive into your goals, audience, and technical requirements through a free consultation.</p></div>
+        <div class="proc-step"><div class="proc-num">02</div><h4>Strategy</h4><p>Custom roadmap, tech stack selection, timeline, and milestone-based delivery plan.</p></div>
+        <div class="proc-step"><div class="proc-num">03</div><h4>Build & Test</h4><p>Agile development with weekly demos, rigorous QA, and your constant feedback loop.</p></div>
+        <div class="proc-step"><div class="proc-num">04</div><h4>Launch & Support</h4><p>Smooth deployment, team training, and 3 months free support so you're never left alone.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-sec">
+    <h2>Ready to Start Your IT Project?</h2>
+    <p>Tell us about your project and get a detailed quote within 24 hours.</p>
+    <div class="cta-btns">
+      <a onclick="showPage('inquiry')" class="btn btn-white btn-lg">📋 Request Quote</a>
+      <a id="wa-svc" href="#" class="btn btn-wa-solid btn-lg" target="_blank">💬 WhatsApp Us</a>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== PAGE: PORTFOLIO ==================== -->
+<div class="page" id="page-portfolio">
+  <div class="page-hero">
+    <div class="container" style="position:relative;">
+      <span class="tag">Portfolio</span>
+      <h1>Projects We're Proud Of</h1>
+      <p>Real results for real businesses — 650+ projects delivered across 15+ industries.</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="tc rv"><span class="sec-tag">Our Work</span>
+        <h2 class="sec-title">Selected <span>Case Studies</span></h2></div>
+      <div class="portfolio-grid">
+        <div class="port-card rv"><div class="port-thumb pt1"><span style="font-size:3.5rem;">🛒</span><span class="port-tag">WEB DEV</span></div><div class="port-body"><h4>ShopEase E-Commerce Platform</h4><p>Full-stack e-commerce with inventory, payments, and admin dashboard for a fashion brand.</p><div class="port-tech"><span class="pt-badge">React</span><span class="pt-badge">Node.js</span><span class="pt-badge">MongoDB</span><span class="pt-badge">AWS</span></div><div class="port-result">📈 +70% revenue in 3 months</div></div></div>
+        <div class="port-card rv"><div class="port-thumb pt2"><span style="font-size:3.5rem;">🏥</span><span class="port-tag">MOBILE APP</span></div><div class="port-body"><h4>MediBook — Doctor Appointment App</h4><p>Real-time booking app with video consultations, rated 4.9★ with 80K+ downloads.</p><div class="port-tech"><span class="pt-badge">Flutter</span><span class="pt-badge">Firebase</span><span class="pt-badge">AWS</span></div><div class="port-result">📈 80K+ downloads in 4 months</div></div></div>
+        <div class="port-card rv"><div class="port-thumb pt3"><span style="font-size:3.5rem;">🏦</span><span class="port-tag">FINTECH</span></div><div class="port-body"><h4>FinEdge — Investment Dashboard</h4><p>Complex financial analytics platform with real-time portfolio tracking and AI insights.</p><div class="port-tech"><span class="pt-badge">React</span><span class="pt-badge">Python</span><span class="pt-badge">PostgreSQL</span></div><div class="port-result">📈 +42% user retention</div></div></div>
+        <div class="port-card rv"><div class="port-thumb pt4"><span style="font-size:3.5rem;">🎓</span><span class="port-tag">EDTECH</span></div><div class="port-body"><h4>EduPath — Learning Management System</h4><p>LMS with live classes, quizzes, certificates, and 200+ courses for 50K+ students.</p><div class="port-tech"><span class="pt-badge">Vue.js</span><span class="pt-badge">Django</span><span class="pt-badge">Redis</span></div><div class="port-result">📈 50K+ enrolled students</div></div></div>
+        <div class="port-card rv"><div class="port-thumb pt5"><span style="font-size:3.5rem;">🚚</span><span class="port-tag">LOGISTICS</span></div><div class="port-body"><h4>QuickMove — Fleet Management System</h4><p>Real-time GPS tracking, driver management, and analytics for a logistics company.</p><div class="port-tech"><span class="pt-badge">React Native</span><span class="pt-badge">Node.js</span><span class="pt-badge">MongoDB</span></div><div class="port-result">📈 35% operational efficiency gain</div></div></div>
+        <div class="port-card rv"><div class="port-thumb pt1"><span style="font-size:3.5rem;">🏨</span><span class="port-tag">HOSPITALITY</span></div><div class="port-body"><h4>StayLux — Hotel Booking Portal</h4><p>Multi-property booking system with CRM integration for 8 luxury hotels.</p><div class="port-tech"><span class="pt-badge">Next.js</span><span class="pt-badge">Laravel</span><span class="pt-badge">Azure</span></div><div class="port-result">📈 +55% direct bookings</div></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="cta-sec">
+    <h2>Your Project Could Be Next</h2>
+    <p>Let's build something remarkable together.</p>
+    <div class="cta-btns">
+      <a onclick="showPage('inquiry')" class="btn btn-white btn-lg">📋 Get a Quote</a>
+      <a id="wa-port" href="#" class="btn btn-wa-solid btn-lg" target="_blank">💬 Discuss Your Project</a>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== PAGE: PRICING ==================== -->
+<div class="page" id="page-pricing">
+  <div class="page-hero">
+    <div class="container" style="position:relative;">
+      <span class="tag">Pricing</span>
+      <h1>Simple, Transparent Pricing</h1>
+      <p>No hidden fees. No surprises. Just honest pricing for quality IT work.</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="tc rv"><span class="sec-tag">Our Plans</span>
+        <h2 class="sec-title">Choose the Right <span>Plan</span></h2>
+        <p class="sec-sub">All plans include free consultation, dedicated project manager, and 3-month post-launch support.</p></div>
+      <div class="pricing-grid" style="margin-top:3rem;">
+        <div class="price-card rv">
+          <div class="price-name">Starter</div>
+          <div class="price-amount"><sup>₹</sup>25,000<sub> onwards</sub></div>
+          <div class="price-desc">Perfect for small businesses and startups needing a solid online presence.</div>
+          <hr class="price-divider">
+          <div class="price-feature"><span class="yes">✓</span> 5-page responsive website</div>
+          <div class="price-feature"><span class="yes">✓</span> Mobile-optimized design</div>
+          <div class="price-feature"><span class="yes">✓</span> Contact form integration</div>
+          <div class="price-feature"><span class="yes">✓</span> Basic SEO setup</div>
+          <div class="price-feature"><span class="yes">✓</span> 1 month free support</div>
+          <div class="price-feature"><span class="no">✗</span> E-commerce features</div>
+          <div class="price-feature"><span class="no">✗</span> Custom backend</div>
+          <button class="price-btn" onclick="showPage('inquiry')">Get Started</button>
+        </div>
+        <div class="price-card popular rv">
+          <div class="popular-tag">MOST POPULAR</div>
+          <div class="price-name">Business</div>
+          <div class="price-amount"><sup>₹</sup>75,000<sub> onwards</sub></div>
+          <div class="price-desc">Complete digital solution for growing businesses ready to scale.</div>
+          <hr class="price-divider">
+          <div class="price-feature"><span class="yes">✓</span> Full custom website/app</div>
+          <div class="price-feature"><span class="yes">✓</span> E-commerce / payment gateway</div>
+          <div class="price-feature"><span class="yes">✓</span> Admin dashboard</div>
+          <div class="price-feature"><span class="yes">✓</span> Advanced SEO + analytics</div>
+          <div class="price-feature"><span class="yes">✓</span> API integrations</div>
+          <div class="price-feature"><span class="yes">✓</span> 3 months free support</div>
+          <div class="price-feature"><span class="yes">✓</span> WhatsApp CRM setup</div>
+          <button class="price-btn" onclick="showPage('inquiry')">Get Started</button>
+        </div>
+        <div class="price-card rv">
+          <div class="price-name">Enterprise</div>
+          <div class="price-amount" style="font-size:2rem;">Custom</div>
+          <div class="price-desc">Tailored solutions for enterprises and large-scale digital transformation projects.</div>
+          <hr class="price-divider">
+          <div class="price-feature"><span class="yes">✓</span> Unlimited pages & features</div>
+          <div class="price-feature"><span class="yes">✓</span> Mobile app (iOS + Android)</div>
+          <div class="price-feature"><span class="yes">✓</span> Cloud infra setup & DevOps</div>
+          <div class="price-feature"><span class="yes">✓</span> Cybersecurity audit</div>
+          <div class="price-feature"><span class="yes">✓</span> Dedicated development team</div>
+          <div class="price-feature"><span class="yes">✓</span> 12 months priority support</div>
+          <div class="price-feature"><span class="yes">✓</span> SLA guarantee</div>
+          <button class="price-btn" onclick="showPage('inquiry')">Contact Us</button>
+        </div>
+      </div>
+      <div class="tc rv" style="margin-top:2.5rem;background:rgba(37,99,235,.05);border-radius:var(--r);padding:2rem;border:1.5px solid rgba(37,99,235,.1);">
+        <p style="font-size:14.5px;color:var(--muted);">🤝 Not sure which plan? We'll help you choose the right one for free. <a onclick="showPage('inquiry')" style="color:var(--blue);font-weight:700;cursor:pointer;">Book a free consultation →</a></p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== PAGE: BLOG ==================== -->
+<div class="page" id="page-blog">
+  <div class="page-hero">
+    <div class="container" style="position:relative;">
+      <span class="tag">Blog</span>
+      <h1>Insights & Tech Updates</h1>
+      <p>Tips, trends, and thought leadership from our IT experts.</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="blog-grid">
+        <div class="blog-card rv"><div class="blog-thumb bt1">☁️</div><div class="blog-body"><div class="blog-meta"><span class="blog-tag">Cloud</span><span>May 20, 2026</span></div><h4>10 Reasons Every Business Should Move to the Cloud in 2026</h4><p>Cloud adoption is no longer optional. Here's why your business needs to migrate now — and how to do it safely.</p><a class="read-more">Read article →</a></div></div>
+        <div class="blog-card rv"><div class="blog-thumb bt2">📱</div><div class="blog-body"><div class="blog-meta"><span class="blog-tag">Mobile</span><span>May 12, 2026</span></div><h4>Flutter vs React Native in 2026: Which Should You Choose?</h4><p>A detailed comparison of the two leading cross-platform frameworks to help you make the right choice for your app.</p><a class="read-more">Read article →</a></div></div>
+        <div class="blog-card rv"><div class="blog-thumb bt3">🔒</div><div class="blog-body"><div class="blog-meta"><span class="blog-tag">Security</span><span>May 5, 2026</span></div><h4>5 Cybersecurity Mistakes Indian SMEs Make (And How to Fix Them)</h4><p>Most SME breaches are preventable. Here are the most common mistakes and what to do about them today.</p><a class="read-more">Read article →</a></div></div>
+        <div class="blog-card rv"><div class="blog-thumb bt1">🌐</div><div class="blog-body"><div class="blog-meta"><span class="blog-tag">Web Dev</span><span>Apr 28, 2026</span></div><h4>Why Your Business Website Is Losing You Customers (Fix These Now)</h4><p>Slow load times, bad mobile UX, and no CTA — these silent killers could be costing you lakhs every month.</p><a class="read-more">Read article →</a></div></div>
+        <div class="blog-card rv"><div class="blog-thumb bt2">🤖</div><div class="blog-body"><div class="blog-meta"><span class="blog-tag">AI / ML</span><span>Apr 18, 2026</span></div><h4>How Indian Businesses Are Using AI to Cut Costs by 40%</h4><p>Practical AI use cases for operations, customer service, and sales that any business can implement today.</p><a class="read-more">Read article →</a></div></div>
+        <div class="blog-card rv"><div class="blog-thumb bt3">📊</div><div class="blog-body"><div class="blog-meta"><span class="blog-tag">Strategy</span><span>Apr 10, 2026</span></div><h4>The Ultimate Digital Transformation Roadmap for Indian SMEs</h4><p>Step-by-step guide to digitizing your business operations — from tools to timelines to team buy-in.</p><a class="read-more">Read article →</a></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== PAGE: CAREERS ==================== -->
+<div class="page" id="page-careers">
+  <div class="page-hero">
+    <div class="container" style="position:relative;">
+      <span class="tag">Careers</span>
+      <h1>Join the TechNova Team</h1>
+      <p>Build your career at one of India's fastest-growing IT companies.</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="tc rv"><span class="sec-tag">Open Positions</span>
+        <h2 class="sec-title">We're <span>Hiring!</span></h2></div>
+      <div class="job-list" style="margin-top:2rem;">
+        <div class="job-card rv"><div class="job-info"><h4>Senior React Developer</h4><div class="job-meta"><span class="job-badge">Full Time</span><span class="job-badge">Ahmedabad / Remote</span><span class="job-badge green">3–6 LPA</span></div></div><a onclick="showPage('contact')" class="btn btn-primary btn-sm">Apply Now</a></div>
+        <div class="job-card rv"><div class="job-info"><h4>Flutter Mobile Developer</h4><div class="job-meta"><span class="job-badge">Full Time</span><span class="job-badge">Ahmedabad</span><span class="job-badge green">4–8 LPA</span></div></div><a onclick="showPage('contact')" class="btn btn-primary btn-sm">Apply Now</a></div>
+        <div class="job-card rv"><div class="job-info"><h4>Cloud & DevOps Engineer (AWS)</h4><div class="job-meta"><span class="job-badge">Full Time</span><span class="job-badge">Remote</span><span class="job-badge green">6–12 LPA</span></div></div><a onclick="showPage('contact')" class="btn btn-primary btn-sm">Apply Now</a></div>
+        <div class="job-card rv"><div class="job-info"><h4>UI/UX Designer</h4><div class="job-meta"><span class="job-badge">Full Time</span><span class="job-badge">Ahmedabad</span><span class="job-badge green">3–5 LPA</span></div></div><a onclick="showPage('contact')" class="btn btn-primary btn-sm">Apply Now</a></div>
+        <div class="job-card rv"><div class="job-info"><h4>Business Development Manager</h4><div class="job-meta"><span class="job-badge">Full Time</span><span class="job-badge">Ahmedabad</span><span class="job-badge green">4–7 LPA + Incentives</span></div></div><a onclick="showPage('contact')" class="btn btn-primary btn-sm">Apply Now</a></div>
+        <div class="job-card rv"><div class="job-info"><h4>Python Backend Developer</h4><div class="job-meta"><span class="job-badge">Full Time</span><span class="job-badge">Remote / Hybrid</span><span class="job-badge green">5–10 LPA</span></div></div><a onclick="showPage('contact')" class="btn btn-primary btn-sm">Apply Now</a></div>
+      </div>
+      <div class="rv" style="background:var(--light);border-radius:var(--r);padding:2.5rem;margin-top:2rem;text-align:center;">
+        <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--dark);margin-bottom:8px;">Don't See Your Role?</h3>
+        <p style="color:var(--muted);font-size:14.5px;margin-bottom:16px;">We're always looking for talented people. Send your resume and we'll keep it on file.</p>
+        <a onclick="showPage('contact')" class="btn btn-primary">📧 Send Your Resume</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== PAGE: FAQ ==================== -->
+<div class="page" id="page-faq">
+  <div class="page-hero">
+    <div class="container" style="position:relative;">
+      <span class="tag">FAQ</span>
+      <h1>Frequently Asked Questions</h1>
+      <p>Everything you need to know about working with TechNova.</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container-sm">
+      <div class="faq-list rv">
+        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How long does a typical project take?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">It depends on scope. A simple 5-page website takes 2–3 weeks. A full-featured web application or mobile app typically takes 8–16 weeks. After our initial consultation, we provide a detailed timeline with milestones.</div></div></div>
+        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What information do I need before contacting you?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Just a rough idea of what you want to build! We'll guide you through everything else in a free 30-minute consultation. The more you can share about your goals, budget, and timeline, the better we can help.</div></div></div>
+        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Do you work with clients outside India?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Absolutely. We work with clients across the USA, UK, UAE, Singapore, and Australia. All collaboration happens over video calls, email, Slack, and project management tools — distance is never a barrier.</div></div></div>
+        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How much does a website or app cost?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Costs vary by complexity. A basic website starts at ₹25,000. A custom web application starts at ₹75,000. A mobile app starts at ₹60,000. We provide a detailed quote after understanding your requirements — no surprises.</div></div></div>
+        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Do you provide post-launch support?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Yes! Every project includes 3 months of free post-launch support covering bug fixes, minor updates, and performance monitoring. After that, we offer affordable monthly maintenance packages.</div></div></div>
+        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What payment terms do you follow?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">We typically follow a milestone-based payment structure: 30% upfront, 40% at midpoint delivery, and 30% upon final delivery. This protects both parties and ensures work progresses smoothly.</div></div></div>
+        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Will I own the source code after the project?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Yes, 100%. Upon final payment, all source code, design files, and project assets are fully transferred to you. You own everything — no recurring licensing fees, no lock-in.</div></div></div>
+        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Can I contact you on WhatsApp?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Yes! WhatsApp is one of our primary support channels. You can reach us anytime during business hours (Mon–Sat, 9 AM to 7 PM IST). Click the WhatsApp button on this page to start a chat instantly.</div></div></div>
+        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Do you sign NDAs?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Absolutely. We're happy to sign an NDA before any discussion of your project details. Your idea and business information will always remain confidential.</div></div></div>
+        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How do I get started?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Simply fill out our inquiry form or send us a WhatsApp message! We'll schedule a free 30-minute consultation call, understand your requirements, and send you a detailed proposal within 24 hours.</div></div></div>
+      </div>
+      <div style="text-align:center;margin-top:2.5rem;" class="rv">
+        <p style="color:var(--muted);font-size:15px;margin-bottom:16px;">Still have questions? We're happy to help!</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <a onclick="showPage('contact')" class="btn btn-primary">📞 Contact Us</a>
+          <a id="wa-faq" href="#" class="btn btn-wa-solid" target="_blank">💬 Ask on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== PAGE: CONTACT ==================== -->
+<div class="page" id="page-contact">
+  <div class="page-hero">
+    <div class="container" style="position:relative;">
+      <span class="tag">Contact Us</span>
+      <h1>Get in Touch</h1>
+      <p>We respond to every message within 2 business hours. Let's talk!</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="form-grid">
+        <!-- INFO -->
+        <div class="contact-info-box rv rl">
+          <div class="cib-title">Talk to Us Directly</div>
+          <div class="cib-desc">Whether you have a project in mind, a question, or just want to explore possibilities — our team is ready to help.</div>
+          <div class="cib-item"><div class="cib-ico">📍</div><div><strong>Office Address</strong><span>302, TechHub Tower, SG Highway,<br>Ahmedabad, Gujarat 380054</span></div></div>
+          <div class="cib-item"><div class="cib-ico">📞</div><div><strong>Phone</strong><span>+91 98765 43210</span></div></div>
+          <div class="cib-item"><div class="cib-ico">✉️</div><div><strong>Email</strong><span>hello@technova.in</span></div></div>
+          <div class="cib-item"><div class="cib-ico">🕐</div><div><strong>Business Hours</strong><span>Mon–Sat: 9:00 AM – 7:00 PM IST</span></div></div>
+          <a id="wa-contact" href="#" class="wa-direct-btn" target="_blank">
+            <svg viewBox="0 0 32 32" width="22" height="22" fill="#fff"><path d="M16 1C7.716 1 1 7.716 1 16c0 2.626.67 5.1 1.845 7.254L1 31l7.95-1.82A14.94 14.94 0 0016 31c8.284 0 15-6.716 15-15S24.284 1 16 1zm6.844 19.194c-.375-.188-2.22-1.094-2.563-1.22-.344-.124-.594-.187-.843.188-.25.375-.968 1.218-1.188 1.468-.218.25-.437.282-.812.095-.375-.188-1.584-.584-3.018-1.862-1.115-.994-1.867-2.22-2.085-2.595-.218-.375-.023-.578.164-.765.168-.168.375-.437.562-.656.188-.22.25-.375.375-.625.125-.25.063-.47-.031-.657-.094-.187-.843-2.031-1.156-2.78-.305-.73-.614-.63-.844-.642l-.718-.013c-.25 0-.656.094-.999.469-.344.375-1.312 1.281-1.312 3.124 0 1.844 1.343 3.625 1.53 3.875.188.25 2.641 4.032 6.4 5.657.894.386 1.593.617 2.137.79.898.285 1.716.244 2.362.148.72-.107 2.219-.906 2.532-1.78.312-.875.312-1.625.218-1.782-.093-.156-.343-.25-.718-.437z"/></svg>
+            💬 Chat on WhatsApp — Instant Reply
+          </a>
+          <div class="cib-socials">
+            <a href="#" class="cib-soc" title="LinkedIn">in</a>
+            <a href="#" class="cib-soc" title="Twitter">𝕏</a>
+            <a href="#" class="cib-soc" title="Facebook">f</a>
+            <a href="#" class="cib-soc" title="Instagram">📸</a>
+          </div>
+        </div>
+
+        <!-- FORM -->
+        <div class="form-box rv rr">
+          <h3>Send Us a Message</h3>
+          <p>We'll get back to you within 2 hours during business hours.</p>
+          <form id="contact-form" onsubmit="handleForm(event,'contact-form','contact-success')">
+            <div class="form-row">
+              <div class="fg"><label>First Name <span class="req">*</span></label><input name="first_name" placeholder="Rahul" required></div>
+              <div class="fg"><label>Last Name <span class="req">*</span></label><input name="last_name" placeholder="Sharma" required></div>
+            </div>
+            <div class="form-row">
+              <div class="fg"><label>Email Address <span class="req">*</span></label><input type="email" name="email" placeholder="rahul@company.com" required></div>
+              <div class="fg"><label>Phone Number <span class="req">*</span></label><input type="tel" name="phone" placeholder="+91 98765 43210" required></div>
+            </div>
+            <div class="fg"><label>Company / Organization</label><input name="company" placeholder="Your Company Name"></div>
+            <div class="fg"><label>Subject <span class="req">*</span></label>
+              <select name="subject" required>
+                <option value="" disabled selected>What is this about?</option>
+                <option>New Project Enquiry</option>
+                <option>Existing Project Support</option>
+                <option>Pricing Information</option>
+                <option>Partnership / Collaboration</option>
+                <option>Career / Job Application</option>
+                <option>General Question</option>
+              </select>
+            </div>
+            <div class="fg"><label>Your Message <span class="req">*</span></label><textarea name="message" placeholder="Tell us how we can help you..." required></textarea></div>
+            <button type="submit" class="sbtn" id="contact-submit-btn">Send Message 🚀</button>
+            <p class="f-note">🔒 Your information is 100% private and secure.</p>
+          </form>
+          <div class="f-success" id="contact-success">
+            <h4>✅ Message Sent!</h4>
+            <p>Thank you! We've received your message and will reply within 2 hours.<br>You'll also receive a WhatsApp confirmation shortly.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== PAGE: INQUIRY / GET QUOTE ==================== -->
+<div class="page" id="page-inquiry">
+  <div class="page-hero">
+    <div class="container" style="position:relative;">
+      <span class="tag dark">Free Quote</span>
+      <h1>Get Your Free Project Quote</h1>
+      <p>Fill in the details below and we'll send you a tailored proposal within 24 hours — completely free!</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="form-grid">
+        <!-- INFO SIDE -->
+        <div class="contact-info-box rv rl">
+          <div class="cib-title">Why Get a Quote?</div>
+          <div class="cib-desc">Our free quote includes a custom project scope, recommended tech stack, realistic timeline, and a transparent pricing breakdown — no commitment required.</div>
+          <div style="margin-bottom:1rem;">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;"><div style="width:32px;height:32px;background:rgba(6,182,212,.15);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;">✅</div><span style="font-size:14px;color:rgba(255,255,255,.7);">Free 30-min consultation call included</span></div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;"><div style="width:32px;height:32px;background:rgba(6,182,212,.15);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;">✅</div><span style="font-size:14px;color:rgba(255,255,255,.7);">Detailed scope & milestone plan</span></div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;"><div style="width:32px;height:32px;background:rgba(6,182,212,.15);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;">✅</div><span style="font-size:14px;color:rgba(255,255,255,.7);">Transparent itemized pricing</span></div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;"><div style="width:32px;height:32px;background:rgba(6,182,212,.15);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;">✅</div><span style="font-size:14px;color:rgba(255,255,255,.7);">No spam, no sales pressure</span></div>
+            <div style="display:flex;align-items:center;gap:12px;"><div style="width:32px;height:32px;background:rgba(6,182,212,.15);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;">✅</div><span style="font-size:14px;color:rgba(255,255,255,.7);">Response guaranteed within 24 hours</span></div>
+          </div>
+          <a id="wa-inquiry" href="#" class="wa-direct-btn" target="_blank">
+            <svg viewBox="0 0 32 32" width="22" height="22" fill="#fff"><path d="M16 1C7.716 1 1 7.716 1 16c0 2.626.67 5.1 1.845 7.254L1 31l7.95-1.82A14.94 14.94 0 0016 31c8.284 0 15-6.716 15-15S24.284 1 16 1zm6.844 19.194c-.375-.188-2.22-1.094-2.563-1.22-.344-.124-.594-.187-.843.188-.25.375-.968 1.218-1.188 1.468-.218.25-.437.282-.812.095-.375-.188-1.584-.584-3.018-1.862-1.115-.994-1.867-2.22-2.085-2.595-.218-.375-.023-.578.164-.765.168-.168.375-.437.562-.656.188-.22.25-.375.375-.625.125-.25.063-.47-.031-.657-.094-.187-.843-2.031-1.156-2.78-.305-.73-.614-.63-.844-.642l-.718-.013c-.25 0-.656.094-.999.469-.344.375-1.312 1.281-1.312 3.124 0 1.844 1.343 3.625 1.53 3.875.188.25 2.641 4.032 6.4 5.657.894.386 1.593.617 2.137.79.898.285 1.716.244 2.362.148.72-.107 2.219-.906 2.532-1.78.312-.875.312-1.625.218-1.782-.093-.156-.343-.25-.718-.437z"/></svg>
+            💬 Prefer WhatsApp? Chat Now!
+          </a>
+          <div class="cib-item" style="margin-top:1.5rem;"><div class="cib-ico">📞</div><div><strong>Call Us Directly</strong><span>+91 98765 43210<br>Mon–Sat, 9 AM – 7 PM IST</span></div></div>
+        </div>
+
+        <!-- INQUIRY FORM -->
+        <div class="form-box rv rr">
+          <h3>Project Enquiry Form</h3>
+          <p>The more details you share, the better we can tailor our proposal for you.</p>
+          <form id="inquiry-form" onsubmit="handleForm(event,'inquiry-form','inquiry-success')">
+            <div class="form-row">
+              <div class="fg"><label>Your Name <span class="req">*</span></label><input name="name" placeholder="Your full name" required></div>
+              <div class="fg"><label>Email Address <span class="req">*</span></label><input type="email" name="email" placeholder="you@company.com" required></div>
+            </div>
+            <div class="form-row">
+              <div class="fg"><label>Phone / WhatsApp <span class="req">*</span></label><input type="tel" name="phone" placeholder="+91 98765 43210" required></div>
+              <div class="fg"><label>Company Name</label><input name="company" placeholder="Your company or brand"></div>
+            </div>
+            <div class="form-row">
+              <div class="fg"><label>Service Required <span class="req">*</span></label>
+                <select name="service" required>
+                  <option value="" disabled selected>Select a service...</option>
+                  <option>Web Development</option>
+                  <option>Mobile App Development</option>
+                  <option>UI/UX Design</option>
+                  <option>Cloud Solutions</option>
+                  <option>Cybersecurity</option>
+                  <option>IT Consulting</option>
+                  <option>E-Commerce Platform</option>
+                  <option>Digital Marketing</option>
+                  <option>Multiple Services</option>
+                  <option>Not Sure — Need Consultation</option>
+                </select>
+              </div>
+              <div class="fg"><label>Estimated Budget <span class="req">*</span></label>
+                <select name="budget" required>
+                  <option value="" disabled selected>Select your budget...</option>
+                  <option>Below ₹25,000</option>
+                  <option>₹25,000 – ₹75,000</option>
+                  <option>₹75,000 – ₹2,00,000</option>
+                  <option>₹2,00,000 – ₹5,00,000</option>
+                  <option>Above ₹5,00,000</option>
+                  <option>Not Decided Yet</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="fg"><label>Project Timeline</label>
+                <select name="timeline">
+                  <option value="" disabled selected>When do you need it?</option>
+                  <option>ASAP (Rush)</option>
+                  <option>Within 1 Month</option>
+                  <option>1–3 Months</option>
+                  <option>3–6 Months</option>
+                  <option>Flexible / Not Decided</option>
+                </select>
+              </div>
+              <div class="fg"><label>How Did You Find Us?</label>
+                <select name="source">
+                  <option value="" disabled selected>Select...</option>
+                  <option>Google Search</option>
+                  <option>LinkedIn</option>
+                  <option>WhatsApp / Social Media</option>
+                  <option>Referral from Friend</option>
+                  <option>Previous Client</option>
+                  <option>Online Advertisement</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="fg"><label>Project Description <span class="req">*</span></label>
+              <textarea name="description" placeholder="Describe your project — what do you want to build? Who is it for? What problems should it solve? Any features or pages in mind?" style="min-height:140px;" required></textarea>
+            </div>
+            <div class="fg"><label>Do You Have Any Reference Websites / Apps?</label>
+              <input name="references" placeholder="e.g. www.example.com — I like their design and functionality"></div>
+            <button type="submit" class="sbtn" id="inquiry-submit-btn">Submit Enquiry & Get Free Quote 🚀</button>
+            <p class="f-note">🔒 100% confidential · No spam · We respond within 24 hours</p>
+          </form>
+          <div class="f-success" id="inquiry-success">
+            <h4>🎉 Enquiry Submitted Successfully!</h4>
+            <p>Thank you! We've received your project details and will send you a detailed proposal within <strong>24 hours</strong>.<br><br>We'll also send a WhatsApp confirmation to your number shortly. Feel free to reply there anytime!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== FOOTER (shared) ==================== -->
+<footer id="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="f-brand"><span style="width:10px;height:10px;background:var(--cyan);border-radius:50%;display:inline-block;"></span>Tech<span>Nova</span></div>
+        <p class="f-desc">Empowering businesses with cutting-edge IT solutions. From web to cloud, mobile to security — we build what drives your growth.</p>
+        <div class="f-soc">
+          <a href="#" class="fs-btn">in</a>
+          <a href="#" class="fs-btn">𝕏</a>
+          <a href="#" class="fs-btn">f</a>
+          <a id="wa-footer" href="#" class="fs-btn" target="_blank">✓</a>
+        </div>
+      </div>
+      <div>
+        <div class="f-title">Quick Links</div>
+        <ul class="f-links">
+          <li><a onclick="showPage('home')">Home</a></li>
+          <li><a onclick="showPage('about')">About Us</a></li>
+          <li><a onclick="showPage('services')">Services</a></li>
+          <li><a onclick="showPage('portfolio')">Portfolio</a></li>
+          <li><a onclick="showPage('pricing')">Pricing</a></li>
+          <li><a onclick="showPage('blog')">Blog</a></li>
+          <li><a onclick="showPage('careers')">Careers</a></li>
+          <li><a onclick="showPage('faq')">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="f-title">Our Services</div>
+        <ul class="f-links">
+          <li><a onclick="showPage('services')">Web Development</a></li>
+          <li><a onclick="showPage('services')">Mobile Apps</a></li>
+          <li><a onclick="showPage('services')">Cloud Solutions</a></li>
+          <li><a onclick="showPage('services')">UI/UX Design</a></li>
+          <li><a onclick="showPage('services')">Cybersecurity</a></li>
+          <li><a onclick="showPage('services')">IT Consulting</a></li>
+          <li><a onclick="showPage('services')">E-Commerce</a></li>
+          <li><a onclick="showPage('services')">Digital Marketing</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="f-title">Contact Us</div>
+        <div class="f-contact-item"><span class="fci">📍</span><span>302, TechHub Tower, SG Highway, Ahmedabad, Gujarat 380054</span></div>
+        <div class="f-contact-item"><span class="fci">📞</span><span>+91 98765 43210</span></div>
+        <div class="f-contact-item"><span class="fci">✉️</span><span>hello@technova.in</span></div>
+        <div class="f-contact-item"><span class="fci">🕐</span><span>Mon–Sat: 9 AM – 7 PM IST</span></div>
+        <a onclick="showPage('inquiry')" class="btn btn-primary btn-sm" style="margin-top:1rem;text-decoration:none;">🚀 Get Free Quote</a>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© 2026 <strong style="color:#fff">TechNova IT Solutions</strong>. All rights reserved.</span>
+      <span><a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms of Service</a> &nbsp;·&nbsp; <a href="#">Sitemap</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT BUTTON -->
+<a class="wa-fab" id="wa-fab" href="#" target="_blank" rel="noopener">
+  <div class="wa-tooltip">💬 Chat with us on WhatsApp!</div>
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M16 1C7.716 1 1 7.716 1 16c0 2.626.67 5.1 1.845 7.254L1 31l7.95-1.82A14.94 14.94 0 0016 31c8.284 0 15-6.716 15-15S24.284 1 16 1zm6.844 19.194c-.375-.188-2.22-1.094-2.563-1.22-.344-.124-.594-.187-.843.188-.25.375-.968 1.218-1.188 1.468-.218.25-.437.282-.812.095-.375-.188-1.584-.584-3.018-1.862-1.115-.994-1.867-2.22-2.085-2.595-.218-.375-.023-.578.164-.765.168-.168.375-.437.562-.656.188-.22.25-.375.375-.625.125-.25.063-.47-.031-.657-.094-.187-.843-2.031-1.156-2.78-.305-.73-.614-.63-.844-.642l-.718-.013c-.25 0-.656.094-.999.469-.344.375-1.312 1.281-1.312 3.124 0 1.844 1.343 3.625 1.53 3.875.188.25 2.641 4.032 6.4 5.657.894.386 1.593.617 2.137.79.898.285 1.716.244 2.362.148.72-.107 2.219-.906 2.532-1.78.312-.875.312-1.625.218-1.782-.093-.156-.343-.25-.718-.437z"/></svg>
+</a>
+
+<!-- BACK TO TOP -->
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+/* ============================================================
+   ⚙️  WHATSAPP CONFIG — Change these two lines!
+   ============================================================ */
+const WA_NUMBER  = '919898599835';  // Country code + number (no + or spaces)
+const WA_MESSAGE = encodeURIComponent('Hi TechNova! I visited your website and would like to discuss a project / enquiry. Please get back to me. Thank you!');
+const WA_LINK    = `https://wa.me/${WA_NUMBER}?text=${WA_MESSAGE}`;
+
+/* Set all WhatsApp links */
+function setWALinks(){
+  document.querySelectorAll('[id^="wa-"]').forEach(el => {
+    el.href = WA_LINK;
+  });
+  const fab = document.getElementById('wa-fab');
+  if(fab) fab.href = WA_LINK;
+}
+
+/* ============================================================
+   PAGE NAVIGATION
+   ============================================================ */
+const pages = ['home','about','services','portfolio','pricing','blog','careers','faq','contact','inquiry'];
+
+function showPage(name){
+  pages.forEach(p => {
+    const el = document.getElementById('page-'+p);
+    if(el) el.classList.remove('active');
+  });
+  const target = document.getElementById('page-'+name);
+  if(target) target.classList.add('active');
+
+  /* active nav */
+  document.querySelectorAll('.nav-links a[data-page]').forEach(a => {
+    a.classList.toggle('active', a.dataset.page === name);
+  });
+
+  window.scrollTo({top:0,behavior:'smooth'});
+  triggerReveal();
+  counterInit();
+}
+
+function toggleMobile(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMobile(){
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+function triggerReveal(){
+  setTimeout(() => {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((e,i) => {
+        if(e.isIntersecting){
+          setTimeout(() => e.target.classList.add('vis'), i * 80);
+          observer.unobserve(e.target);
+        }
+      });
+    },{threshold:0.08});
+    document.querySelectorAll('.rv:not(.vis)').forEach(el => observer.observe(el));
+  }, 100);
+}
+
+/* ============================================================
+   COUNTER
+   ============================================================ */
+function counterInit(){
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(!e.isIntersecting || e.target.dataset.done) return;
+      e.target.dataset.done = '1';
+      const target = +e.target.dataset.target;
+      const suffix = e.target.dataset.suffix || '';
+      let cur = 0, step = target / (1800/16);
+      const t = setInterval(() => {
+        cur = Math.min(cur + step, target);
+        e.target.textContent = Math.floor(cur).toLocaleString() + suffix;
+        if(cur >= target) clearInterval(t);
+      }, 16);
+    });
+  },{threshold:0.5});
+  document.querySelectorAll('.counter').forEach(el => obs.observe(el));
+}
+
+/* ============================================================
+   FAQ ACCORDION
+   ============================================================ */
+function toggleFaq(btn){
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if(!isOpen) item.classList.add('open');
+}
+
+/* ============================================================
+   DYNAMIC FORM HANDLER
+   Both emails go: WhatsApp message to client + success UI to user
+   Optionally connect Formspree for email delivery
+   ============================================================ */
+// 🔧 Replace with your Formspree ID after signing up at formspree.io (free)
+const FORMSPREE = 'YOUR_FORMSPREE_ID';
+
+async function handleForm(event, formId, successId){
+  event.preventDefault();
+  const form = document.getElementById(formId);
+  const btn  = form.querySelector('[type="submit"]');
+  const orig = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = '⏳ Sending…';
+
+  const data = Object.fromEntries(new FormData(form));
+  const name    = data.name || (data.first_name ? data.first_name + ' ' + (data.last_name||'') : '') || 'User';
+  const email   = data.email || '';
+  const phone   = data.phone || '';
+  const service = data.service || data.subject || '';
+  const budget  = data.budget  || '';
+  const timeline= data.timeline|| '';
+  const company = data.company || '';
+  const message = data.message || data.description || '';
+  const refs    = data.references || '';
+  const source  = data.source || '';
+
+  /* Build WhatsApp message for client to receive full lead details */
+  const waMsg = encodeURIComponent(
+    `📋 *New ${formId === 'inquiry-form' ? 'Project Enquiry' : 'Contact Message'} — TechNova Website*\n\n` +
+    `👤 *Name:* ${name.trim()}\n` +
+    `📧 *Email:* ${email}\n` +
+    `📞 *Phone:* ${phone}\n` +
+    (company ? `🏢 *Company:* ${company}\n` : '') +
+    (service  ? `💼 *Service:* ${service}\n`  : '') +
+    (budget   ? `💰 *Budget:* ${budget}\n`    : '') +
+    (timeline ? `📅 *Timeline:* ${timeline}\n`: '') +
+    (source   ? `🔍 *Source:* ${source}\n`    : '') +
+    `\n💬 *Message:*\n${message}\n` +
+    (refs ? `\n🔗 *References:* ${refs}\n` : '') +
+    `\n_Submitted: ${new Date().toLocaleString('en-IN')}_`
+  );
+
+  /* Try Formspree (email delivery) */
+  if(FORMSPREE !== 'YOUR_FORMSPREE_ID'){
+    try {
+      await fetch(`https://formspree.io/f/${FORMSPREE}`, {
+        method:'POST', headers:{'Accept':'application/json'}, body: new FormData(form)
+      });
+    } catch(_){}
+  }
+
+  /* Show success UI */
+  form.style.opacity = '.35';
+  form.style.pointerEvents = 'none';
+  const box = document.getElementById(successId);
+  if(box) box.style.display = 'block';
+
+  /* Open WhatsApp so client immediately gets the lead details */
+  setTimeout(() => {
+    window.open(`https://wa.me/${WA_NUMBER}?text=${waMsg}`, '_blank');
+  }, 700);
+
+  btn.disabled  = false;
+  btn.textContent = orig;
+}
+
+/* ============================================================
+   BACK TO TOP
+   ============================================================ */
+window.addEventListener('scroll', () => {
+  const btt = document.getElementById('btt');
+  if(btt) btt.classList.toggle('show', window.scrollY > 350);
+});
+
+/* ============================================================
+   PAGE LOADER
+   ============================================================ */
+window.addEventListener('load', () => {
+  const loader = document.getElementById('page-loader');
+  setTimeout(() => {
+    loader.style.opacity = '0';
+    loader.style.transition = 'opacity .5s';
+    setTimeout(() => loader.remove(), 500);
+  }, 900);
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  setWALinks();
+  triggerReveal();
+  counterInit();
+});
+</script>
+</body>
+</html>
